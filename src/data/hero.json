@@ -1,0 +1,11 @@
+
+{
+  "name": "Fusen Chua",
+  "role": "Frontend Developer",
+  "brand": "React & Next.js",
+  "headline": "FUSEN CHUA",
+  "subheadline": "I build responsive, user-focused web applications using React, Next.js, and modern JavaScript. I also work with Node.js, Express, and MongoDB to develop full-stack solutions.",
+  "profileImage": "https://raw.githubusercontent.com/ParengChu/fjc-portfolio/refs/heads/main/public/fusen.jpg",
+  "ctaPrimary": "View Projects",
+  "ctaSecondary": "Contact Me"
+}

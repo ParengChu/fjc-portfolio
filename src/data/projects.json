@@ -1,0 +1,51 @@
+
+[
+  {
+    "id": "1",
+    "title": "Apple iPhone 3D Web Experience Clone",
+    "description": {
+      "problem": "Static layouts limit storytelling and fail to reflect the sophistication of high-end consumer technology.",
+      "solution": "Engineered a smooth, interactive 3D iPhone showcase with Three.js and Framer Motion, delivering a premium browsing experience aligned with Apple’s design philosophy."
+    },
+    "techStack": ["React", "Three.js", "GSAP", "Tailwind CSS" ,"Vercel"],
+    "liveUrl": "https://fusen-apple-web-clone-aa6r.vercel.app/",
+    "githubUrl": "https://github.com/ParengChu/apple-web_clone",
+    "image": "https://raw.githubusercontent.com/ParengChu/fjc-portfolio/refs/heads/main/public/screenshots/apple-clone.png"
+  },
+{
+  "id": "2",
+  "title": "Rider Utility Jacket",
+  "description": {
+    "problem": "Delivery riders often struggle to carry and organize essential work items such as phones, power banks, wallets, coins, and identification while navigating daily deliveries.",
+    "solution": "Designed a rider-focused utility jacket concept featuring dedicated storage for everyday delivery essentials, practical pocket placement, reflective details, and a modular branding panel. Developed a Next.js storefront to present the product concept and support its pre-order journey."
+  },
+  "techStack": [
+    "Next.js",
+    "React",
+    "Tailwind CSS",
+    "Vercel"
+  ],
+  "liveUrl": "https://utility-jacket-store.vercel.app/",
+  "githubUrl": "https://github.com/ParengChu/utility-jacket-store",
+  "image": "https://raw.githubusercontent.com/ParengChu/fjc-portfolio/main/public/screenshots/rider.png"
+},
+  {
+    "id": "3",
+    "title": "SENLOOK — Premium Streetwear E-commerce Storefront",
+    "description": {
+      "problem": "Many emerging streetwear brands need a professional online presence to showcase their products and provide customers with a smooth shopping experience.",
+      "solution": "Designed and developed SENLOOK, a responsive streetwear e-commerce storefront featuring a premium urban aesthetic, product catalog, individual product pages, interactive shopping cart, product customization, and persistent cart data using browser localStorage."
+    },
+    "techStack": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Lucide React",
+    "Vercel"
+    ],
+    "liveUrl": "https://senlook-storefront.vercel.app/",
+    "githubUrl": "https://github.com/ParengChu/senlook-storefront",
+    "image": "/fjc-portfolio/screenshots/pandahero.png"
+  }
+]
