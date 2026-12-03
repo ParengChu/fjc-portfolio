@@ -17,7 +17,6 @@ export const Navbar = () => {
     };
 
     window.addEventListener('scroll', handleScroll);
-
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -31,7 +30,7 @@ export const Navbar = () => {
     setIsMenuOpen(false);
   };
 
-  const navLinks = ['Projects', 'Experience', 'Contact'];
+  const navLinks = ['About', 'Projects', 'Experience', 'Contact'];
 
   return (
     <nav
@@ -42,24 +41,24 @@ export const Navbar = () => {
           : 'bg-transparent py-6 border-transparent'
       )}
     >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
 
         {/* BRAND */}
         <button
           onClick={() => scrollToSection('hero')}
-          className="text-2xl font-black tracking-tighter text-carbon"
+          className="text-2xl font-black tracking-tighter text-carbon shrink-0"
           aria-label="Go to homepage"
         >
           FUSEN<span className="text-panda-pink">.</span>
         </button>
 
         {/* DESKTOP NAVIGATION */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex flex-nowrap items-center gap-4 lg:gap-7 shrink-0">
           {navLinks.map((item) => (
             <button
               key={item}
               onClick={() => scrollToSection(item.toLowerCase())}
-              className="text-sm font-medium text-carbon/70 hover:text-panda-pink transition-colors"
+              className="whitespace-nowrap text-sm font-medium text-carbon/70 hover:text-panda-pink transition-colors"
             >
               {item}
             </button>
@@ -67,7 +66,7 @@ export const Navbar = () => {
 
           <button
             onClick={() => scrollToSection('contact')}
-            className="group px-5 py-2.5 bg-panda-pink text-white text-sm font-bold rounded-full hover:bg-carbon transition-colors flex items-center gap-2"
+            className="shrink-0 whitespace-nowrap px-4 lg:px-5 py-2.5 bg-panda-pink text-white text-sm font-bold rounded-full hover:bg-carbon transition-colors inline-flex items-center justify-center gap-2"
           >
             Hire Me
             <ArrowUpRight size={15} />
@@ -77,7 +76,7 @@ export const Navbar = () => {
         {/* MOBILE MENU BUTTON */}
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="md:hidden w-10 h-10 flex items-center justify-center text-carbon rounded-full hover:bg-carbon/5 transition-colors"
+          className="md:hidden w-10 h-10 shrink-0 flex items-center justify-center text-carbon rounded-full hover:bg-carbon/5 transition-colors"
           aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-navigation"
@@ -92,7 +91,7 @@ export const Navbar = () => {
         className={cn(
           'md:hidden absolute top-full left-0 right-0 bg-bone/95 backdrop-blur-xl border-b border-carbon/10 overflow-hidden transition-all duration-300 ease-in-out',
           isMenuOpen
-            ? 'max-h-80 opacity-100 visible'
+            ? 'max-h-[32rem] opacity-100 visible'
             : 'max-h-0 opacity-0 invisible'
         )}
       >
