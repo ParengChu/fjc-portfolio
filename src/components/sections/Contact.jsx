@@ -1,87 +1,220 @@
 
-import { useState } from 'react';
+import { useState } from "react";
 import {
   Mail,
   Github,
   Linkedin,
   ArrowRight,
-  CheckCircle2,
-  ArrowUpRight
-} from 'lucide-react';
-import contact from '../../data/contact.json';
+  ArrowUpRight,
+  MessageCircle,
+  Smartphone,
+  Send,
+  Loader2
+} from "lucide-react";
+import contact from "../../data/contact.json";
+
+const PHONE_NUMBER = "+639458141949";
+const WHATSAPP_NUMBER = "639458141949";
 
 const Contact = () => {
-  const [formStatus, setFormStatus] = useState('idle');
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: ""
+  });
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setFormStatus('submitting');
-    setTimeout(() => setFormStatus('success'), 1500);
+  const [formStatus, setFormStatus] = useState("idle");
+  const [statusMessage, setStatusMessage] = useState("");
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+
+    setFormData((current) => ({
+      ...current,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    setFormStatus("loading");
+    setStatusMessage("");
+
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${contact.email}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            name: formData.name,
+            email: formData.email,
+            message: formData.message,
+            _subject: `New Portfolio Inquiry from ${formData.name}`,
+            _replyto: formData.email
+          })
+        }
+      );
+
+      const result = await response.json();
+
+      if (String(result.success) !== "true") {
+        throw new Error(
+          result.message || "Unable to send your inquiry. Please try again."
+        );
+      }
+
+      setFormStatus("success");
+      setStatusMessage(
+        "Your inquiry has been submitted successfully. Thank you for reaching out!"
+      );
+
+      setFormData({
+        name: "",
+        email: "",
+        message: ""
+      });
+    } catch (error) {
+      setFormStatus("error");
+      setStatusMessage(
+        error.message ||
+          "Something went wrong. Please try again or contact me directly."
+      );
+    }
   };
 
   const socialLinks = [
-    { icon: Github, link: contact.github, label: 'GitHub' },
-    { icon: Linkedin, link: contact.linkedin, label: 'LinkedIn' }
+    { icon: Github, link: contact.github, label: "GitHub" },
+    { icon: Linkedin, link: contact.linkedin, label: "LinkedIn" }
   ];
+
+  const whatsappMessage = encodeURIComponent(
+    "Hello Fusen! I found your portfolio and would like to discuss a project."
+  );
+
+  const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
+  const smsLink = `sms:${PHONE_NUMBER}`;
 
   return (
     <section
       id="contact"
-      className="bg-[#E8E8E8] text-[#151515] px-6 py-24 md:py-32"
+      className="bg-[#E8E8E8] px-6 py-24 text-[#151515] md:py-32"
     >
-      <div className="max-w-7xl mx-auto">
-
-        {/* SECTION HEADER */}
+      <div className="mx-auto max-w-7xl">
+        {/* Section Header */}
         <div className="mb-16 md:mb-20">
-          <div className="flex items-center gap-3 mb-7">
-            <span className="w-8 h-[2px] bg-[#F02D78]" />
+          <div className="mb-7 flex items-center gap-3">
+            <span className="h-[2px] w-8 bg-[#F02D78]" />
             <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#929292]">
               Get In Touch
             </span>
           </div>
 
-          <h2 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-[-0.08em] leading-[0.85]">
+          <h2 className="text-5xl font-black leading-[0.85] tracking-[-0.08em] sm:text-7xl lg:text-8xl">
             {contact.title}
           </h2>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-14 lg:gap-20 items-start">
-
-          {/* CONTACT INFORMATION */}
-          <div className="lg:col-span-5 flex flex-col justify-between">
+        <div className="grid items-start gap-14 lg:grid-cols-12 lg:gap-20">
+          {/* Contact Information */}
+          <div className="flex flex-col justify-between lg:col-span-5">
             <div>
-              <p className="text-lg md:text-xl text-[#777777] leading-relaxed max-w-md mb-12">
+              <p className="mb-12 max-w-md text-lg leading-relaxed text-[#777777] md:text-xl">
                 {contact.description}
               </p>
 
-              <div className="space-y-5">
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="group inline-flex items-center gap-4"
-                >
-                  <div className="w-12 h-12 rounded-full bg-[#151515] text-white flex items-center justify-center transition-colors duration-300 group-hover:bg-[#F02D78]">
-                    <Mail size={19} />
-                  </div>
+              {/* Email */}
+              <a
+                href={`mailto:${contact.email}`}
+                className="group inline-flex items-center gap-4"
+              >
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#151515] text-white transition-colors duration-300 group-hover:bg-[#F02D78]">
+                  <Mail size={19} />
+                </div>
 
-                  <div>
-                    <span className="block text-[9px] uppercase tracking-[0.2em] text-[#929292] mb-1">
-                      Email Me
-                    </span>
-                    <span className="font-semibold text-sm md:text-base underline decoration-[#BFC3C7] underline-offset-4 group-hover:decoration-[#F02D78] transition-colors">
-                      {contact.email}
-                    </span>
+                <div>
+                  <span className="mb-1 block text-[9px] uppercase tracking-[0.2em] text-[#929292]">
+                    Email Me
+                  </span>
+
+                  <span className="text-sm font-semibold underline decoration-[#BFC3C7] underline-offset-4 transition-colors group-hover:decoration-[#F02D78] md:text-base">
+                    {contact.email}
+                  </span>
+                </div>
+
+                <ArrowUpRight
+                  size={17}
+                  className="ml-2 text-[#929292] transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#F02D78]"
+                />
+              </a>
+
+              {/* Direct Contact Options */}
+              <div className="mt-12 space-y-4">
+                <span className="mb-5 block text-[9px] font-bold uppercase tracking-[0.25em] text-[#929292]">
+                  Contact Me Directly
+                </span>
+
+                <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex w-full items-center justify-between rounded-xl border border-[#CFCFCF] bg-transparent p-5 transition-all duration-300 hover:border-[#25D366] hover:bg-white"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#151515] text-white transition-colors group-hover:bg-[#25D366]">
+                      <MessageCircle size={19} />
+                    </div>
+
+                    <div>
+                      <span className="block text-sm font-bold">
+                        WhatsApp Me
+                      </span>
+                      <span className="text-xs text-[#929292]">
+                        Chat directly with me
+                      </span>
+                    </div>
                   </div>
 
                   <ArrowUpRight
-                    size={17}
-                    className="text-[#929292] ml-2 transition-all group-hover:text-[#F02D78] group-hover:-translate-y-1 group-hover:translate-x-1"
+                    size={18}
+                    className="text-[#929292] transition-all group-hover:-translate-y-1 group-hover:translate-x-1"
+                  />
+                </a>
+
+                <a
+                  href={smsLink}
+                  className="group flex w-full items-center justify-between rounded-xl border border-[#CFCFCF] bg-transparent p-5 transition-all duration-300 hover:border-[#F02D78] hover:bg-white"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#151515] text-white transition-colors group-hover:bg-[#F02D78]">
+                      <Smartphone size={19} />
+                    </div>
+
+                    <div>
+                      <span className="block text-sm font-bold">
+                        Text Me
+                      </span>
+                      <span className="text-xs text-[#929292]">
+                        {PHONE_NUMBER}
+                      </span>
+                    </div>
+                  </div>
+
+                  <ArrowUpRight
+                    size={18}
+                    className="text-[#929292] transition-all group-hover:-translate-y-1 group-hover:translate-x-1"
                   />
                 </a>
               </div>
             </div>
 
+            {/* Social Links */}
             <div className="mt-16">
-              <span className="block text-[9px] font-bold uppercase tracking-[0.25em] text-[#929292] mb-5">
+              <span className="mb-5 block text-[9px] font-bold uppercase tracking-[0.25em] text-[#929292]">
                 Find Me Online
               </span>
 
@@ -93,7 +226,7 @@ const Contact = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="w-12 h-12 rounded-full border border-[#C5C5C5] flex items-center justify-center text-[#151515] transition-all duration-300 hover:bg-[#151515] hover:text-white hover:border-[#151515] hover:-translate-y-1"
+                    className="flex h-12 w-12 items-center justify-center rounded-full border border-[#C5C5C5] text-[#151515] transition-all duration-300 hover:-translate-y-1 hover:border-[#151515] hover:bg-[#151515] hover:text-white"
                   >
                     <social.icon size={19} />
                   </a>
@@ -102,96 +235,126 @@ const Contact = () => {
             </div>
           </div>
 
-          {/* CONTACT FORM */}
-          <div className="lg:col-span-7 bg-white rounded-2xl p-7 md:p-12 border border-[#DADADA] shadow-[0_20px_60px_rgba(0,0,0,0.04)]">
-
-            {formStatus === 'success' ? (
-              <div className="text-center py-12 md:py-16">
-                <div className="w-16 h-16 bg-[#F02D78]/10 text-[#F02D78] rounded-full flex items-center justify-center mx-auto mb-7">
-                  <CheckCircle2 size={32} />
-                </div>
-
-                <h3 className="text-2xl md:text-3xl font-black tracking-tight mb-4">
-                  Transmission Successful
+          {/* Contact Form */}
+          <div className="rounded-2xl border border-[#DADADA] bg-white p-7 shadow-[0_20px_60px_rgba(0,0,0,0.04)] md:p-12 lg:col-span-7">
+            <form onSubmit={handleSubmit} className="space-y-8">
+              <div className="mb-10 flex items-center justify-between gap-4">
+                <h3 className="text-2xl font-black tracking-tight md:text-3xl">
+                  Let's Talk.
                 </h3>
 
-                <p className="text-sm md:text-base text-[#929292] leading-relaxed max-w-sm mx-auto mb-8">
-                  Your inquiry has been received. I'll respond within one business day.
-                </p>
-
-                <button
-                  onClick={() => setFormStatus('idle')}
-                  className="text-xs font-black uppercase tracking-[0.2em] text-[#F02D78] hover:text-[#151515] transition-colors"
-                >
-                  Send Another Inquiry
-                </button>
+                <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#929292]">
+                  Contact Form
+                </span>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-8">
 
-                <div className="flex items-center justify-between mb-10">
-                  <h3 className="text-2xl md:text-3xl font-black tracking-tight">
-                    Let's Talk.
-                  </h3>
-
-                  <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#929292]">
-                    Contact Form
-                  </span>
-                </div>
-
-                <div className="space-y-3">
-                  <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-[#929292]">
-                    Full Name
-                  </label>
-
-                  <input
-                    required
-                    type="text"
-                    placeholder="Your name"
-                    className="w-full px-0 py-4 bg-transparent border-b border-[#DADADA] focus:border-[#F02D78] transition-colors focus:outline-none font-medium text-base placeholder:text-[#BFC3C7]"
-                  />
-                </div>
-
-                <div className="space-y-3">
-                  <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-[#929292]">
-                    Email Address
-                  </label>
-
-                  <input
-                    required
-                    type="email"
-                    placeholder="you@example.com"
-                    className="w-full px-0 py-4 bg-transparent border-b border-[#DADADA] focus:border-[#F02D78] transition-colors focus:outline-none font-medium text-base placeholder:text-[#BFC3C7]"
-                  />
-                </div>
-
-                <div className="space-y-3">
-                  <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-[#929292]">
-                    Message
-                  </label>
-
-                  <textarea
-                    required
-                    rows={4}
-                    placeholder="Tell me about your project..."
-                    className="w-full px-0 py-4 bg-transparent border-b border-[#DADADA] focus:border-[#F02D78] transition-colors focus:outline-none font-medium text-base resize-none placeholder:text-[#BFC3C7]"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={formStatus === 'submitting'}
-                  className="w-full py-5 px-7 bg-[#151515] text-white font-bold uppercase tracking-[0.15em] text-xs rounded-xl hover:bg-[#F02D78] transition-all duration-300 active:scale-[0.99] disabled:opacity-70 flex items-center justify-center gap-3"
+              {/* Full Name */}
+              <div className="space-y-3">
+                <label
+                  htmlFor="contact-name"
+                  className="block text-[10px] font-black uppercase tracking-[0.2em] text-[#929292]"
                 >
-                  {formStatus === 'submitting'
-                    ? 'Transmitting...'
-                    : 'Send Inquiry'}
+                  Full Name
+                </label>
 
-                  <ArrowRight size={17} />
-                </button>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  maxLength={100}
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="Your name"
+                  className="w-full border-b border-[#DADADA] bg-transparent px-0 py-4 text-base font-medium transition-colors placeholder:text-[#BFC3C7] focus:border-[#F02D78] focus:outline-none"
+                />
+              </div>
 
-              </form>
-            )}
+              {/* Email Address */}
+              <div className="space-y-3">
+                <label
+                  htmlFor="contact-email"
+                  className="block text-[10px] font-black uppercase tracking-[0.2em] text-[#929292]"
+                >
+                  Email Address
+                </label>
+
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  maxLength={254}
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="you@example.com"
+                  className="w-full border-b border-[#DADADA] bg-transparent px-0 py-4 text-base font-medium transition-colors placeholder:text-[#BFC3C7] focus:border-[#F02D78] focus:outline-none"
+                />
+              </div>
+
+              {/* Message */}
+              <div className="space-y-3">
+                <label
+                  htmlFor="contact-message"
+                  className="block text-[10px] font-black uppercase tracking-[0.2em] text-[#929292]"
+                >
+                  Message
+                </label>
+
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  required
+                  rows={4}
+                  maxLength={5000}
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="Tell me about your project..."
+                  className="w-full resize-none border-b border-[#DADADA] bg-transparent px-0 py-4 text-base font-medium transition-colors placeholder:text-[#BFC3C7] focus:border-[#F02D78] focus:outline-none"
+                />
+              </div>
+
+              {/* Status Message */}
+              {statusMessage && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className={`rounded-lg p-4 text-sm leading-relaxed ${
+                    formStatus === "success"
+                      ? "bg-green-50 text-green-700"
+                      : "bg-red-50 text-red-700"
+                  }`}
+                >
+                  {statusMessage}
+                </div>
+              )}
+
+              {/* Submit */}
+              <button
+                type="submit"
+                disabled={formStatus === "loading"}
+                className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#151515] px-7 py-5 text-xs font-bold uppercase tracking-[0.15em] text-white transition-all duration-300 hover:bg-[#F02D78] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {formStatus === "loading" ? (
+                  <>
+                    Sending Inquiry
+                    <Loader2 size={17} className="animate-spin" />
+                  </>
+                ) : (
+                  <>
+                    Send Inquiry
+                    <Send size={17} />
+                  </>
+                )}
+              </button>
+
+              <p className="text-center text-xs leading-relaxed text-[#929292]">
+                Your message will be sent securely through our contact form
+                service. I'll get back to you using your provided email.
+              </p>
+            </form>
           </div>
         </div>
       </div>

@@ -1,35 +1,44 @@
 
-import React from 'react';
-import { ExternalLink, Github, ArrowUpRight } from 'lucide-react';
+import React from "react";
+import { ExternalLink, Github, ArrowUpRight } from "lucide-react";
 
 export const ProjectCard = ({ project }) => {
   return (
-    <article className="group h-full flex flex-col bg-[#1D1D1D] border border-white/10 rounded-2xl overflow-hidden transition-all duration-500 hover:border-[#F02D78]/60 hover:-translate-y-2">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#1D1D1D] transition-all duration-500 hover:-translate-y-2 hover:border-[#F02D78]/60">
 
       {/* Project Image */}
-      <div className="relative aspect-video w-full overflow-hidden bg-[#252525]">
+      <div className="relative isolate aspect-video w-full overflow-hidden bg-[#252525]">
         <img
           src={project.image}
           alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-70" />
+        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/30 to-transparent opacity-70" />
 
-        <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300">
+        {/* Clickable Live Demo Arrow */}
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${project.title} live demo`}
+          title="Open Live Demo"
+          onClick={(event) => event.stopPropagation()}
+          className="absolute right-4 top-4 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/60 text-white opacity-100 backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-[#F02D78] hover:bg-[#F02D78] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F02D78] md:opacity-0 md:group-hover:opacity-100"
+        >
           <ArrowUpRight size={20} />
-        </div>
+        </a>
       </div>
 
       {/* Project Content */}
-      <div className="p-6 md:p-7 flex flex-col flex-1">
+      <div className="flex flex-1 flex-col p-6 md:p-7">
 
         {/* Tech Stack */}
-        <div className="flex flex-wrap gap-2 mb-6">
+        <div className="mb-6 flex flex-wrap gap-2">
           {project.techStack.map((tech) => (
             <span
               key={tech}
-              className="px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-[#BFC3C7] bg-white/5 border border-white/10 rounded-md"
+              className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-[#BFC3C7]"
             >
               {tech}
             </span>
@@ -37,41 +46,40 @@ export const ProjectCard = ({ project }) => {
         </div>
 
         {/* Title */}
-        <h3 className="text-xl md:text-2xl font-bold tracking-tight text-[#F6F4F0] mb-6 group-hover:text-[#F02D78] transition-colors">
+        <h3 className="mb-6 text-xl font-bold tracking-tight text-[#F6F4F0] transition-colors group-hover:text-[#F02D78] md:text-2xl">
           {project.title}
         </h3>
 
         {/* Project Details */}
-        <div className="space-y-5 flex-1">
-
+        <div className="flex-1 space-y-5">
           <div>
-            <p className="text-[10px] font-black text-[#F02D78] uppercase tracking-[0.2em] mb-2">
+            <p className="mb-2 text-[10px] font-black uppercase tracking-[0.2em] text-[#F02D78]">
               The Challenge
             </p>
 
-            <p className="text-sm text-[#929292] leading-relaxed">
+            <p className="text-sm leading-relaxed text-[#929292]">
               {project.description.problem}
             </p>
           </div>
 
           <div>
-            <p className="text-[10px] font-black text-[#BFC3C7] uppercase tracking-[0.2em] mb-2">
+            <p className="mb-2 text-[10px] font-black uppercase tracking-[0.2em] text-[#BFC3C7]">
               The Impact
             </p>
 
-            <p className="text-sm text-[#C5C5C5] leading-relaxed">
+            <p className="text-sm leading-relaxed text-[#C5C5C5]">
               {project.description.solution}
             </p>
           </div>
-
         </div>
 
         {/* Project Links */}
-        <div className="flex items-center gap-6 pt-6 mt-7 border-t border-white/10">
-
+        <div className="mt-7 flex items-center gap-6 border-t border-white/10 pt-6">
           <a
             href={project.liveUrl}
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#F6F4F0] hover:text-[#F02D78] transition-colors"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#F6F4F0] transition-colors hover:text-[#F02D78]"
           >
             <ExternalLink size={16} />
             Live Demo
@@ -79,12 +87,13 @@ export const ProjectCard = ({ project }) => {
 
           <a
             href={project.githubUrl}
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#929292] hover:text-[#F6F4F0] transition-colors"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#929292] transition-colors hover:text-[#F6F4F0]"
           >
             <Github size={16} />
             Source Code
           </a>
-
         </div>
       </div>
     </article>
